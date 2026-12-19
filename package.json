@@ -1,1 +1,41 @@
-{"type":"module"}
+{
+  "name": "hushpixel",
+  "version": "1.0.0",
+  "description": "Hide encrypted messages in images that survive social-media recompression. Zero dependencies, runs in browsers and Node.",
+  "type": "module",
+  "main": "./web/hushpixel.js",
+  "types": "./web/hushpixel.d.ts",
+  "exports": {
+    ".": {
+      "types": "./web/hushpixel.d.ts",
+      "default": "./web/hushpixel.js"
+    }
+  },
+  "files": [
+    "web/hushpixel.js",
+    "web/hushpixel.d.ts"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "steganography",
+    "encryption",
+    "watermark",
+    "privacy",
+    "image",
+    "jpeg",
+    "aes-gcm"
+  ],
+  "homepage": "https://hushpixel.efef.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/efefdev/hushpixel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/efefdev/hushpixel/issues"
+  },
+  "license": "MIT",
+  "author": "Efe Altıntaş"
+}

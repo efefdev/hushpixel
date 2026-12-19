@@ -5,11 +5,13 @@
 **Hide an encrypted message inside a photo — invisible to the eye, robust to social-media compression, readable only with the passphrase.**
 
 [![CI](https://github.com/efefdev/hushpixel/actions/workflows/ci.yml/badge.svg)](https://github.com/efefdev/hushpixel/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/hushpixel?label=PyPI&color=c6f432&labelColor=16171a)](https://pypi.org/project/hushpixel/)
+[![npm](https://img.shields.io/npm/v/hushpixel?label=npm&color=c6f432&labelColor=16171a)](https://www.npmjs.com/package/hushpixel)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/efefdev/hushpixel/blob/main/LICENSE)
 
 [**Try it in your browser →**](https://hushpixel.efef.dev/)
 
-<img src="docs/demo.gif" alt="Hiding a message in a photo with Hushpixel and reading it back" width="760">
+<img src="https://raw.githubusercontent.com/efefdev/hushpixel/main/docs/demo.gif" alt="Hiding a message in a photo with Hushpixel and reading it back" width="760">
 
 <sub>The lens is an illustration — the message can only be read with the passphrase.</sub>
 
@@ -26,7 +28,7 @@ person who knows the passphrase can open it in Hushpixel and read the hidden mes
   blocking artifacts and no DCT-histogram fingerprint.
 - **Private by design.** The web app runs entirely client-side. Nothing is uploaded.
 - **Two interoperable implementations.** A Python library/CLI and a dependency-free JavaScript
-  module, kept bit-compatible by cross-language tests and a written [format spec](docs/FORMAT.md).
+  module, kept bit-compatible by cross-language tests and a written [format spec](https://github.com/efefdev/hushpixel/blob/main/docs/FORMAT.md).
 
 ## Quick start
 
@@ -38,7 +40,7 @@ passphrase, write up to ~127 characters and download the result. To read, switch
 ### Command line
 
 ```bash
-pip install git+https://github.com/efefdev/hushpixel
+pip install hushpixel
 hushpixel hide photo.jpg secret.jpg -m "Meet at the north gate at 7"
 hushpixel reveal secret.jpg
 ```
@@ -60,12 +62,19 @@ hushpixel.extract(Image.open("secret.jpg"), "correct horse battery staple")  # -
 
 ### JavaScript
 
+```bash
+npm install hushpixel
+```
+
 ```js
-import { embed, extract } from './hushpixel.js';
+import { embed, extract } from 'hushpixel';
 
 const out = await embed(imageData, passphrase, 'Meet at 7');   // ImageData-like in, RGBA out
 const msg = await extract(imageData, passphrase);              // string or null
 ```
+
+Zero dependencies; works in modern browsers (including Web Workers) and Node 20+. TypeScript
+types are included.
 
 ## How it works
 
@@ -83,7 +92,7 @@ const msg = await extract(imageData, passphrase);              // string or null
 
 Without the key, the slot positions, signs and dither offsets are unknown, so the
 modifications are statistically indistinguishable from ordinary image noise. The full
-specification is in [docs/FORMAT.md](docs/FORMAT.md).
+specification is in [docs/FORMAT.md](https://github.com/efefdev/hushpixel/blob/main/docs/FORMAT.md).
 
 ## Robustness
 
@@ -147,4 +156,4 @@ docs/FORMAT.md   bit-level format specification
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/efefdev/hushpixel/blob/main/LICENSE)
