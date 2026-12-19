@@ -29,14 +29,21 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: exists
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://pypi.org/pypi/hushpixel/${{ needs.check.outputs.version }}/json")
+          echo "found=$([ "$code" = 200 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          [ "$code" = 200 ] && echo "hushpixel ${{ needs.check.outputs.version }} is already on PyPI, skipping" || true
+      - if: steps.exists.outputs.found != 'true'
+        uses: actions/checkout@v4
+      - if: steps.exists.outputs.found != 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install build && python -m build
-      - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          skip-existing: true
+      - if: steps.exists.outputs.found != 'true'
+        run: python -m pip install build && python -m build
+      - if: steps.exists.outputs.found != 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
 
   npm:
     needs: check
