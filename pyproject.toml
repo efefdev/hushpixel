@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hushpixel"
+version = "1.0.0"
+description = "Hide encrypted messages in images that survive social-media recompression."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Efe Altıntaş" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pillow>=10", "cryptography>=42"]
+keywords = ["steganography", "encryption", "watermarking", "privacy", "jpeg"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Multimedia :: Graphics",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+hushpixel = "hushpixel.cli:main"
+
+[project.urls]
+Homepage = "https://efefdev.github.io/hushpixel/"
+Source = "https://github.com/efefdev/hushpixel"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

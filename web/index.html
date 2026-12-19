@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hushpixel — encrypted messages hidden in photos</title>
+<meta name="description" content="Hide an encrypted message inside a photo. Invisible to the eye, it survives WhatsApp, Instagram and Telegram compression, and only someone with the passphrase can read it. Runs entirely in your browser.">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:title" content="Hushpixel">
+<meta property="og:description" content="Encrypted messages hidden in photos — invisible, compression-proof, browser-only.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<a class="skip" href="#studio" data-i18n="nav.skip">Skip to the app</a>
+
+<header class="top" id="top">
+  <a class="brand" href="./" aria-label="Hushpixel">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>
+    <span>hushpixel</span>
+  </a>
+  <nav aria-label="Primary" data-i18n-aria="aria.nav">
+    <a href="#how" data-i18n="nav.how">How it works</a>
+    <a href="#proof" data-i18n="nav.proof">Robustness</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a class="gh" href="https://github.com/efefdev/hushpixel" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    <div class="lang" id="lang" role="group" aria-label="Language" data-i18n-aria="aria.lang"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" lang="tr" aria-pressed="false">TR</button></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Open source · runs in your browser</span></p>
+      <h1><span data-i18n="hero.t1">Say it with a photo.</span><em data-i18n="hero.t2">Only they can read it.</em></h1>
+      <p class="lede" data-i18n="hero.lede">Hushpixel encrypts a short message into the pixels of any picture. It looks untouched, survives WhatsApp, Instagram and Telegram, and opens only with your passphrase.</p>
+      <div class="cta">
+        <a class="btn-primary" href="#studio" data-i18n="hero.cta">Hide a message</a>
+        <a class="btn-quiet" href="#how" data-i18n="hero.cta2">See how it works</a>
+      </div>
+      <ul class="facts" aria-label="Highlights" data-i18n-aria="aria.facts">
+        <li><b>AES-256</b><span data-i18n="fact.1">encrypted</span></li>
+        <li><b>~41.5 dB</b><span data-i18n="fact.2">invisible change</span></li>
+        <li><b data-i18n="fact.3n">0 bytes</b><span data-i18n="fact.3">uploaded</span></li>
+      </ul>
+    </div>
+    <figure class="lens-demo" aria-label="Interactive demo: move over the image to reveal the hidden message" data-i18n-aria="aria.lens">
+      <canvas id="lensCanvas" width="640" height="480"></canvas>
+      <figcaption><span class="kbd" aria-hidden="true">⌖</span><span data-i18n="hero.lens">Move over the photo — the lens shows what only the key can see.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="studio" id="studio" aria-labelledby="studio-title">
+    <div class="studio-head">
+      <h2 id="studio-title" data-i18n="studio.title">Studio</h2>
+      <div class="mode" role="tablist" aria-label="Mode" data-i18n-aria="aria.mode">
+        <button role="tab" id="tab-hide" aria-selected="true" aria-controls="panel-hide" data-i18n="tab.hide">Hide</button>
+        <button role="tab" id="tab-reveal" aria-selected="false" aria-controls="panel-reveal" data-i18n="tab.reveal">Reveal</button>
+        <span class="mode-ind" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-hide" role="tabpanel" aria-labelledby="tab-hide">
+      <form class="controls" id="hideForm" novalidate>
+        <fieldset>
+          <legend><span class="n">01</span><span data-i18n="hide.photo">Photo</span></legend>
+          <label class="drop" id="hideDrop" tabindex="0">
+            <input type="file" accept="image/*" id="hideFile" hidden>
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            </span>
+            <span class="drop-text"><b data-i18n="drop.title">Drop, paste or browse</b><small data-i18n="drop.hint">JPEG · PNG · WebP</small></span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">02</span><span data-i18n="hide.pass">Passphrase</span></legend>
+          <div class="input-row">
+            <input type="password" id="hidePass" autocomplete="new-password" spellcheck="false" data-i18n-placeholder="pass.placeholder" placeholder="Shared only with the recipient">
+            <button type="button" class="icon-btn" data-toggle="hidePass" aria-label="Show passphrase" data-i18n-aria="pass.showA">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <button type="button" class="chip-btn" id="genPass" data-i18n="pass.generate">Generate</button>
+          </div>
+          <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+          <p class="hint" id="meterText" data-i18n="pass.tip">Four random words or more. Share it in person — never next to the photo.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">03</span><span data-i18n="hide.msg">Message</span></legend>
+          <div class="input-row">
+            <textarea id="hideMsg" rows="4" data-i18n-placeholder="msg.placeholder" placeholder="Meet me at the north gate at seven."></textarea>
+          </div>
+          <div class="row-between">
+            <div class="ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" id="ringFg"/></svg></div>
+            <p class="hint grow" id="counter" aria-live="polite">0 / 127</p>
+            <div class="seg" role="radiogroup" aria-label="Output format" data-i18n-aria="aria.fmt">
+              <label><input type="radio" name="fmt" value="jpeg" checked><span>JPEG</span></label>
+              <label><input type="radio" name="fmt" value="png"><span>PNG</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <button class="btn-primary wide" id="hideBtn" type="submit" disabled>
+          <span data-i18n="hide.go">Hide message</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>
+        </button>
+        <p class="error" id="hideErr" role="alert"></p>
+      </form>
+
+      <div class="stage" id="hideStage" aria-live="polite">
+        <div class="empty">
+          <div class="empty-grid" aria-hidden="true"></div>
+          <p data-i18n="stage.empty">Your photo will appear here. After hiding, drag across it to compare with the original — or switch on X-ray to see where the message lives.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-reveal" role="tabpanel" aria-labelledby="tab-reveal" hidden>
+      <form class="controls" id="revealForm" novalidate>
+        <fieldset>
+          <legend><span class="n">01</span><span data-i18n="reveal.photo">Photo you received</span></legend>
+          <label class="drop" id="revealDrop" tabindex="0">
+            <input type="file" accept="image/*" id="revealFile" hidden>
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            </span>
+            <span class="drop-text"><b data-i18n="drop.title">Drop, paste or browse</b><small data-i18n="drop.hint2">Saved straight from WhatsApp or Telegram is fine</small></span>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend><span class="n">02</span><span data-i18n="reveal.pass">Passphrase</span></legend>
+          <div class="input-row">
+            <input type="password" id="revealPass" autocomplete="off" spellcheck="false">
+            <button type="button" class="icon-btn" data-toggle="revealPass" aria-label="Show passphrase" data-i18n-aria="pass.showA">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+          </div>
+        </fieldset>
+        <button class="btn-primary wide" id="revealBtn" type="submit" disabled>
+          <span data-i18n="reveal.go">Reveal message</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0 1 9.6-2M5 11h14v10H5z"/></svg>
+        </button>
+        <p class="error" id="revealErr" role="alert"></p>
+      </form>
+      <div class="stage" id="revealStage" aria-live="polite">
+        <div class="empty">
+          <div class="empty-grid" aria-hidden="true"></div>
+          <p data-i18n="stage.empty2">The hidden message will be unsealed here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <p class="eyebrow plain" data-i18n="how.eyebrow">Under the hood</p>
+    <h2 id="how-title" data-i18n="how.title">Four steps between your words and a photo.</h2>
+    <ol class="pipeline">
+      <li class="reveal-on-scroll">
+        <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 0 1 12 0v3M4 10h16v11H4z"/><circle cx="12" cy="15.5" r="1.6"/></svg></span>
+        <b data-i18n="how.1t">Encrypt</b>
+        <p data-i18n="how.1">PBKDF2 (600k rounds) turns your passphrase into an AES-256-GCM key. The message is padded to 128 bytes and sealed — every image carries a frame of the same size.</p>
+      </li>
+      <li class="reveal-on-scroll">
+        <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></span>
+        <b data-i18n="how.2t">Protect</b>
+        <p data-i18n="how.2">A convolutional code adds structured redundancy, so a soft-decision Viterbi decoder can rebuild the frame even when many bits arrive damaged.</p>
+      </li>
+      <li class="reveal-on-scroll">
+        <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <b data-i18n="how.3t">Spread</b>
+        <p data-i18n="how.3">Each bit is spread over ~20 key-chosen frequency coefficients of a normalised 512 × 512 copy, nudged mostly where texture hides it.</p>
+      </li>
+      <li class="reveal-on-scroll">
+        <span class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <b data-i18n="how.4t">Survive</b>
+        <p data-i18n="how.4">Reading re-normalises whatever arrives, so resizing, recompression and screenshots don't matter. Without the key it all looks like ordinary sensor noise.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="proof" id="proof" aria-labelledby="proof-title">
+    <div class="proof-copy">
+      <p class="eyebrow plain" data-i18n="proof.eyebrow">Measured, not promised</p>
+      <h2 id="proof-title" data-i18n="proof.title">Built for the apps people actually use.</h2>
+      <p class="lede small" data-i18n="proof.lede">64 images — photos, illustrations and UI renders — each carrying a 112-character message through every transformation below. The benchmark is in the repository.</p>
+      <div class="vs">
+        <div><span class="vs-num">41.5</span><span class="vs-unit">dB</span><p data-i18n="proof.us">Hushpixel — no visible artifacts</p></div>
+        <div class="dim"><span class="vs-num">33.1</span><span class="vs-unit">dB</span><p data-i18n="proof.them">A popular stego app — visible 8×8 blocks</p></div>
+      </div>
+    </div>
+    <ul class="checks" aria-label="Robustness results" data-i18n-aria="aria.checks">
+      <li class="reveal-on-scroll"><span class="ok" title="64/64">100%</span><span data-i18n="t.wa">WhatsApp-style · 1600 px · JPEG 75</span></li>
+      <li class="reveal-on-scroll"><span class="ok" title="64/64">100%</span><span data-i18n="t.ig">Instagram-style · 1080 px · JPEG 70</span></li>
+      <li class="reveal-on-scroll"><span class="ok" title="64/64">100%</span><span data-i18n="t.tg">Telegram-style · 1280 px · JPEG 80</span></li>
+      <li class="reveal-on-scroll"><span class="ok" title="64/64">100%</span><span data-i18n="t.q50">JPEG quality 50</span></li>
+      <li class="reveal-on-scroll"><span class="ok" title="63/64">98%</span><span data-i18n="t.half">Shrunk to 50 % + JPEG 75</span></li>
+      <li class="reveal-on-scroll"><span class="ok" title="64/64">100%</span><span data-i18n="t.shot">Screenshot-style rescale</span></li>
+      <li class="reveal-on-scroll"><span class="ok" title="64/64">100%</span><span data-i18n="t.double">Compressed twice</span></li>
+    </ul>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" data-i18n="faq.title">Questions</h2>
+    <details><summary data-i18n="faq.q1">Can someone tell there is a message?</summary><p data-i18n="faq.a1">Not by looking, and not with common detectors: changes are tiny, spread out and keyed, and the image's histograms stay natural. A specialist comparing many images to their originals might find statistical traces, so treat it as discreet, not undetectable. The X-ray in the studio works only because you hold the original — so use your own photos that have never been posted anywhere else.</p></details>
+    <details><summary data-i18n="faq.q2">What if I forget the passphrase?</summary><p data-i18n="faq.a2">The message is gone. There is no account, no server and no recovery — that is the point.</p></details>
+    <details><summary data-i18n="faq.q3">Is my photo uploaded anywhere?</summary><p data-i18n="faq.a3">No. Everything — key derivation, encryption and image processing — runs in a Web Worker on your device. You can even use the page offline once it has loaded.</p></details>
+    <details><summary data-i18n="faq.q4">Does it replace Signal or WhatsApp encryption?</summary><p data-i18n="faq.a4">No. It adds a hidden, passphrase-protected layer on top of whatever channel you use. Anyone who learns the passphrase can read the message.</p></details>
+  </section>
+</main>
+
+<footer>
+  <a class="brand small" href="#top"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><use href="#mark"/></svg><span>hushpixel</span></a>
+  <span class="foot-meta">v1 · MIT · <a href="https://github.com/efefdev/hushpixel" rel="noopener" data-i18n="foot.src">source &amp; format spec</a> · <a class="foot-by" href="https://efef.dev" rel="noopener">efef.dev</a></span>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <g fill="currentColor">
+      <rect x="4" y="4" width="7" height="7" rx="2"/><rect x="12.5" y="4" width="7" height="7" rx="2" opacity=".4"/><rect x="21" y="4" width="7" height="7" rx="2"/>
+      <rect x="4" y="12.5" width="7" height="7" rx="2" opacity=".4"/><rect x="21" y="12.5" width="7" height="7" rx="2" opacity=".4"/>
+      <rect x="4" y="21" width="7" height="7" rx="2"/><rect x="12.5" y="21" width="7" height="7" rx="2" opacity=".4"/><rect x="21" y="21" width="7" height="7" rx="2"/>
+    </g>
+    <rect x="12.5" y="12.5" width="7" height="7" rx="2" fill="#c6f432"/>
+  </symbol>
+</svg>
+<script type="module" src="app.js?v=12"></script>
+</body>
+</html>
