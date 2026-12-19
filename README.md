@@ -7,7 +7,7 @@
 [![CI](https://github.com/efefdev/hushpixel/actions/workflows/ci.yml/badge.svg)](https://github.com/efefdev/hushpixel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[**Try it in your browser →**](https://efefdev.github.io/hushpixel/)
+[**Try it in your browser →**](https://efef.dev/hushpixel/)
 
 <img src="docs/demo.gif" alt="Hiding a message in a photo with Hushpixel and reading it back" width="760">
 
@@ -32,7 +32,7 @@ person who knows the passphrase can open it in Hushpixel and read the hidden mes
 
 ### In the browser
 
-Open **[efefdev.github.io/hushpixel](https://efefdev.github.io/hushpixel/)**, drop a photo, set a
+Open **[efef.dev/hushpixel](https://efef.dev/hushpixel/)**, drop a photo, set a
 passphrase, write up to ~127 characters and download the result. To read, switch to *Reveal*.
 
 ### Command line

@@ -25,7 +25,7 @@ dev = ["pytest>=8"]
 hushpixel = "hushpixel.cli:main"
 
 [project.urls]
-Homepage = "https://efefdev.github.io/hushpixel/"
+Homepage = "https://efef.dev/hushpixel/"
 Source = "https://github.com/efefdev/hushpixel"
 
 [tool.setuptools.packages.find]
